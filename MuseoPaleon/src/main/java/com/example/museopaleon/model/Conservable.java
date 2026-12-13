@@ -1,4 +1,6 @@
 package com.example.museopaleon.model;
 
-public class Conservable {
+public interface Conservable {
+    double calcularSeguroConservacion();
+    String getDetalleEspecifico();
 }
