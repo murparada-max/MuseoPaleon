@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="0E86DE5A-CF77-1C85-845B-9476D5D75476" mainViewID="56C80D7A-A3F5-FC3A-AB08-7EC08F21108D">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:00:11 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

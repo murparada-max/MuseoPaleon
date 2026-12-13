@@ -1,0 +1,18 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="6390CC2A-6C75-2174-C129-6FB5D2C91B2C" containerWithKeyObject="735AB9BD-D063-D702-8073-F82023FACA7A" localFKIndex="B758083E-54C7-43AD-2346-17BC3828775A" name="fk_fosil_paleontologo">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>3EF80996-52EC-AE59-D590-8EF48CA5D0D0</importedID>
+<referredTableLongName>paleontologo</referredTableLongName>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>E437F754-EB4E-303C-88C4-3C2EE99D07B0</referredTableID>
+<keyObject>7D336592-65F5-E034-2847-882A788365F0</keyObject>
+<referredKeyID>7D336592-65F5-E034-2847-882A788365F0</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>rut</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

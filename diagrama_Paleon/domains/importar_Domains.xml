@@ -1,0 +1,90 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<DomainFile class="oracle.dbtools.crest.model.design.DomainFileWrapper" fileName="importar_Domains">
+<domains>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_60" id="105BF5F1-21B4-564B-AAF8-CC2768116F65">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>60</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="DECIMAL_6_2_0" id="15423D81-532D-75AF-8EC5-BAD2BE149AFF">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>6</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT026</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_100" id="1EB58FDB-D183-552A-4C69-B199A84A2BA4">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>100</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_50" id="25167645-BDA1-D8CE-747E-E9F0420115A1">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>50</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_12" id="6EC410C3-1D14-F20D-C465-56A02459EA04">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>12</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="VARCHAR_0_0_8" id="91330B55-B7EC-1477-3B29-B3A18134A253">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>0</dataTypePrecision>
+<dataTypeScale>0</dataTypeScale>
+<dataTypeSize>8</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT024</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="DECIMAL_7_2_0" id="9B6A9019-E477-4F06-BE47-87E1548457BD">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<dataTypePrecision>7</dataTypePrecision>
+<dataTypeScale>2</dataTypeScale>
+<dataTypeSize>0</dataTypeSize>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT026</logicalDatatype>
+</Domain>
+<Domain class="oracle.dbtools.crest.model.design.Domain" name="Integer_0_0_0" id="E5067AD8-F167-F09C-4060-E09740B7BF94">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<avTSortOrder>0</avTSortOrder>
+<fileName>importar_Domains</fileName>
+<logicalDatatype>LOGDT011</logicalDatatype>
+</Domain>
+</domains>
+</DomainFile>

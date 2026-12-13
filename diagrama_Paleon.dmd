@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="diagrama_Paleon" id="C5E825FA-A193-E3FD-2829-0501EEF95192" version="3.5">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:00:11 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>C5E825FA-A193-E3FD-2829-0501EEF95192</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="EDBB056B-332B-9C41-C705-A7413666CB39">
+<designStoragePath>C:\importar</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

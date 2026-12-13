@@ -1,0 +1,9 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<DataBaseOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.DataBaseOraclev10g" name="museo_paleon" directorySegmentName="seg_0" id="C08B7C66-2140-AB63-5712-2FAC0077A60F">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:05:40 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<archiveLog>NO</archiveLog>
+<characterSet>utf8mb4</characterSet>
+</DataBaseOraclev10g>

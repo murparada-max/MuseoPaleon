@@ -1,0 +1,86 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="E437F754-EB4E-303C-88C4-3C2EE99D07B0" name="paleontologo">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>0EAD6279-8E05-7480-A8B7-854EB2DF6360</importedID>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="rut" id="005E3C3A-57D2-B303-84E4-770E7199ED31">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>B2E01810-B964-8B4D-992B-F06EF32E7C0B</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>6EC410C3-1D14-F20D-C465-56A02459EA04</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="nombre_completo" id="A32B8E5B-627A-E3B6-62E1-162FAD766A18">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>31AB6044-BBF6-DF0F-8380-9C8A2A50416D</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>105BF5F1-21B4-564B-AAF8-CC2768116F65</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="especialidad" id="A60DF162-3AA0-1C50-812F-9243C5D2C810">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>981FCAD0-79BC-D558-2AED-A09B12AD4904</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>25167645-BDA1-D8CE-747E-E9F0420115A1</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="correo_institucional" id="2D2DA5E0-67C5-BA24-ECBF-3A37C43FB52C">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>416B6CCC-2C18-C644-D4A5-8A5B8EE72E29</importedID>
+<use>0</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<domain>1EB58FDB-D183-552A-4C69-B199A84A2BA4</domain>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="7D336592-65F5-E034-2847-882A788365F0" name="pk_paleontologo">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>C83046D8-E257-EE56-2F68-9429C19CA51F</importedID>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="005E3C3A-57D2-B303-84E4-770E7199ED31"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="chk_paleontologo_nombre" directorySegmentName="seg_0" id="B787BC35-4CD3-238E-0C8C-D9171C82D49B">
+<sourceDDLFile>importar.sql</sourceDDLFile>
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<importedID>3473F8F2-9A6B-9377-698A-45126D2BDA57</importedID>
+<rule><![CDATA[CHAR_LENGTH(nombre_completo) BETWEEN 5 AND 60]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
+</Table>

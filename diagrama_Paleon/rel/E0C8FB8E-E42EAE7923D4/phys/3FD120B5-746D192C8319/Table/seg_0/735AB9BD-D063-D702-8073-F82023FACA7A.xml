@@ -1,0 +1,126 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev12c class="oracle.dbtools.crest.model.design.storage.oracle.v12c.TableProxyOraclev12c" name="fosil" directorySegmentName="seg_0" id="735AB9BD-D063-D702-8073-F82023FACA7A">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="antiguedad" id="0091D8B9-4009-2B84-9E6F-E6305BF386A6">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="largo_muestra" id="31E9E9EC-417A-564D-F50B-63DFDB4DB31C">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tipo_rastro" id="51BED8CB-2C3C-12F1-DE9F-9C5196FC5739">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="calidad_detalle" id="85BE732B-D358-8FCA-7FC5-44071CF43CF2">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tipo_estructura" id="942E8729-8DAD-0580-0FF8-89C97714899F">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tipo_fosilizacion" id="97392364-28C5-8CF9-2D50-03EFD40EA42F">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="id_catalogo" id="B8DB40C0-9054-5705-42FC-EDE1C63C334D">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="rut_paleontologo" id="BCF7E70D-A176-BFB1-74EB-2E58DCA875D6">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="especie" id="DBA27F9A-9471-9CCE-3689-5FE295B930B3">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="tipo_fosil" id="E7415046-C5B3-B9EE-85EF-40E6EFFAC643">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="peso" id="E7E00BB6-018C-E9A1-2CD5-3533FE60EC3F">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="porcentaje_completitud" id="F29C5F06-8C61-C467-829E-78351D43FA03">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="estado" id="F40AF932-4A2D-399D-D060-BE1368A9EB35">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<defaultValue>&apos;En limpieza&apos;</defaultValue>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="fk_fosil_paleontologo" id="B758083E-54C7-43AD-2346-17BC3828775A">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="pk_fosil" id="C1ADB334-2079-2679-A085-F417C458D62A">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.storage.oracle.TableCheckConstraintOracle">
+<TableCheckConstraint name="chk_fosil_peso" id="1ED5CDF7-D097-94B6-D2CA-F3B528C9020B">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+<TableCheckConstraint name="chk_fosil_antiguedad" id="2CD8D34B-D5E7-7E21-4BE4-B19BE60410B2">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+<TableCheckConstraint name="chk_vertebrado_completitud" id="5A61B459-9B49-467A-6E9A-B38B5C0C07BE">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+<TableCheckConstraint name="chk_icnofosil_largo" id="747EBB07-83A5-6C59-7A5E-8C2B3A7A2D20">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+<TableCheckConstraint name="chk_fosil_especie" id="F7E066FC-5381-D500-7ACE-5CBEEDB86F1E">
+<createdBy>murie</createdBy>
+<createdTime>2026-12-13 02:06:42 UTC</createdTime>
+<ownerDesignName>diagrama_Paleon</ownerDesignName>
+<nameChanged>true</nameChanged>
+</TableCheckConstraint>
+</tableCheckConstraints>
+</TableProxyOraclev12c>
