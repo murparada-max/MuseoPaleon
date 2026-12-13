@@ -193,24 +193,7 @@ public class FormController {
     }
 
     private boolean validarRut(String rut) {
-        if (!rut.matches("^\\d{7,8}-[0-9K]$")) {
-            return false;
-        }
-        String[] partes = rut.split("-");
-        int cuerpo = Integer.parseInt(partes[0]);
-        char dvIngresado = partes[1].charAt(0);
-
-        int suma = 0;
-        int multiplicador = 2;
-        while (cuerpo > 0) {
-            suma += (cuerpo % 10) * multiplicador;
-            cuerpo /= 10;
-            multiplicador = (multiplicador == 7) ? 2 : multiplicador + 1;
-        }
-
-        int resto = 11 - (suma % 11);
-        char dvCalculado = (resto == 11) ? '0' : (resto == 10 ? 'K' : (char) ('0' + resto));
-        return dvIngresado == dvCalculado;
+        return rut.matches("^\\d{7,8}-[0-9K]$");
     }
 
     private void limpiarFormulario() {
