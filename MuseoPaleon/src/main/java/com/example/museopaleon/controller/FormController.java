@@ -1,8 +1,9 @@
 package com.example.museopaleon.controller;
 
-import com.example.museopaleon.dao.PaleontologoDAO;
 import com.example.museopaleon.dao.PersistenciaException;
 import com.example.museopaleon.model.Paleontologo;
+import com.example.museopaleon.repository.FosilRepository;
+import com.example.museopaleon.repository.PaleontologoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -15,7 +16,8 @@ import javafx.scene.control.TextField;
 
 public class FormController {
 
-    private final PaleontologoDAO dao = new PaleontologoDAO();
+    private final PaleontologoRepository repository = new PaleontologoRepository();
+    private final FosilRepository fosilRepository = new FosilRepository();
 
     @FXML private TextField txtRut;
     @FXML private TextField txtNombreCompleto;
@@ -42,6 +44,11 @@ public class FormController {
         cmbEspecialidad.setItems(FXCollections.observableArrayList(
                 "Vertebrados", "Invertebrados", "Paleobotánica", "Geología"));
 
+        btnRegistrar.setOnAction(e -> onRegistrar());
+        btnCancelar.setOnAction(e -> onCancelar());
+        btnEditar.setOnAction(e -> onEditar());
+        btnEliminar.setOnAction(e -> onEliminar());
+
         colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRut()));
         colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombreCompleto()));
         colEspecialidad.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEspecialidad()));
@@ -56,7 +63,7 @@ public class FormController {
 
     @FXML
     private void onRegistrar() {
-        if (!hayDao()) {
+        if (!hayRepository()) {
             return;
         }
         Paleontologo paleontologo;
@@ -69,17 +76,17 @@ public class FormController {
 
         try {
             if (enEdicion == null) {
-                if (dao.buscarPorRut(paleontologo.getRut()) != null) {
+                if (repository.buscarPorRut(paleontologo.getRut()) != null) {
                     mostrarError("Ya existe un paleontólogo con ese RUT.");
                     return;
                 }
-                dao.agregar(paleontologo);
+                repository.agregar(paleontologo);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(paleontologo) + " registrado correctamente.");
             } else {
                 paleontologo.setRut(enEdicion.getRut());
-                dao.actualizar(paleontologo);
+                repository.actualizar(paleontologo);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(paleontologo) + " actualizado correctamente.");
@@ -113,11 +120,12 @@ public class FormController {
     @FXML
     private void onCancelar() {
         limpiarFormulario();
+        mostrarInfo("Edición cancelada.");
     }
 
     @FXML
     private void onEliminar() {
-        if (!hayDao()) {
+        if (!hayRepository()) {
             return;
         }
         Paleontologo seleccionada = tabla.getSelectionModel().getSelectedItem();
@@ -126,7 +134,11 @@ public class FormController {
             return;
         }
         try {
-            dao.eliminar(seleccionada.getRut());
+            if (fosilRepository.contarPorPaleontologo(seleccionada.getRut()) > 0) {
+                mostrarError("No se puede eliminar el paleontólogo porque tiene fósiles asignados.");
+                return;
+            }
+            repository.eliminar(seleccionada.getRut());
             if (enEdicion != null && enEdicion.getRut().equals(seleccionada.getRut())) {
                 limpiarFormulario();
             }
@@ -140,21 +152,21 @@ public class FormController {
     // ---------------------------------------------------------------- apoyo
 
     private void cargarTabla() {
-        if (!hayDao()) {
+        if (!hayRepository()) {
             tabla.getItems().clear();
             return;
         }
         try {
-            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+            tabla.setItems(FXCollections.observableArrayList(repository.obtenerTodos()));
         } catch (PersistenciaException e) {
             tabla.getItems().clear();
             mostrarError("Error al leer la información: " + e.getMessage());
         }
     }
 
-    private boolean hayDao() {
-        if (dao == null) {
-            mostrarError("Aún no hay una implementación de PaleontologoDAO asignada en FormController.");
+    private boolean hayRepository() {
+        if (repository == null) {
+            mostrarError("Aún no hay una implementación de PaleontologoRepository asignada en FormController.");
             return false;
         }
         return true;

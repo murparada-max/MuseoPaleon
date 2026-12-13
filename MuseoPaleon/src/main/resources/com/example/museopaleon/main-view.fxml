@@ -130,7 +130,10 @@
 
         <!-- TABLA DERECHA -->
         <VBox spacing="10" HBox.hgrow="ALWAYS">
-
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Buscar:" />
+                <TextField fx:id="txtBuscar" promptText="Filtrar por catálogo, especie, tipo, estado o paleontólogo..." HBox.hgrow="ALWAYS" />
+            </HBox>
             <TableView fx:id="tabla" prefHeight="610.0" prefWidth="636.0" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colidCatalogo" prefWidth="78.60003662109375" text="ID Catalogo" />

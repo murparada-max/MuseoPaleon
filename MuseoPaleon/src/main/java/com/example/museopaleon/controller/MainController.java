@@ -1,26 +1,30 @@
 package com.example.museopaleon.controller;
 
-import com.example.museopaleon.dao.FosilDAO;
-import com.example.museopaleon.dao.PaleontologoDAO;
+import com.example.museopaleon.App;
 import com.example.museopaleon.dao.PersistenciaException;
 import com.example.museopaleon.model.Fosil;
 import com.example.museopaleon.model.FosilInvertebrado;
 import com.example.museopaleon.model.FosilVertebrado;
 import com.example.museopaleon.model.Icnofosil;
 import com.example.museopaleon.model.Paleontologo;
+import com.example.museopaleon.repository.FosilRepository;
+import com.example.museopaleon.repository.PaleontologoRepository;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -31,9 +35,10 @@ import java.util.Locale;
  */
 public class MainController {
 
-    private final FosilDAO dao = new FosilDAO();
-    private final PaleontologoDAO paleontologoDAO = new PaleontologoDAO();
-
+    private final FosilRepository fosilRepository = new FosilRepository();
+    private final PaleontologoRepository paleontologoRepository = new PaleontologoRepository();
+    private final ObservableList<Fosil> listaFosiles = FXCollections.observableArrayList();
+    private FilteredList<Fosil> listaFiltrada;
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
     @FXML private ComboBox<String> cmbTipo;
@@ -41,6 +46,7 @@ public class MainController {
     @FXML private TextField txtEspecie;
     @FXML private TextField txtAntiguedad;
     @FXML private TextField txtPeso;
+    @FXML private TextField txtBuscar;
     @FXML private ComboBox<Paleontologo> cmbPaleontologo;
     @FXML private ComboBox<String> cmbEstado;
 
@@ -73,12 +79,12 @@ public class MainController {
     @FXML private Label lblMensaje;
 
     /** Registro que se está editando; null cuando el formulario registra uno nuevo. */
-    private Fosil enEdicion;
+    private Fosil enEdicion = null;
 
     @FXML
     private void initialize() {
 
-        //Agregar opciones a combobox
+        // Agregar opciones a combobox
         cmbTipo.setItems(FXCollections.observableArrayList("Vertebrado", "Invertebrado", "Icnofosil"));
         cmbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
         cmbEstado.setItems(FXCollections.observableArrayList("En limpieza", "En estudio", "En vitrina", "En bóveda"));
@@ -92,7 +98,6 @@ public class MainController {
         btnEditar.setOnAction(e -> onEditar());
         btnEliminar.setOnAction(e -> onEliminar());
         btnNuevoPaleontologo.setOnAction(e -> onAbrirPaleontologos());
-
 
         colidCatalogo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getIdCatalogo()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipoFosil()));
@@ -108,14 +113,35 @@ public class MainController {
 
         cargarPaleontologos();
         limpiarFormulario();
+
+        listaFiltrada = new FilteredList<>(listaFosiles, f -> true);
+        if (txtBuscar != null) {
+            txtBuscar.textProperty().addListener((obs, anterior, nuevo) -> {
+                String filtro = (nuevo == null) ? "" : nuevo.trim().toLowerCase();
+                listaFiltrada.setPredicate(fosil -> {
+                    if (filtro.isEmpty()) {
+                        return true;
+                    }
+                    return fosil.getIdCatalogo().toLowerCase().contains(filtro)
+                            || fosil.getTipoFosil().toLowerCase().contains(filtro)
+                            || fosil.getEspecie().toLowerCase().contains(filtro)
+                            || fosil.getEstado().toLowerCase().contains(filtro)
+                            || (fosil.getPaleontologo() != null
+                            && fosil.getPaleontologo().getNombreCompleto().toLowerCase().contains(filtro));
+                });
+            });
+        }
+
+        SortedList<Fosil> listaOrdenada = new SortedList<>(listaFiltrada);
+        listaOrdenada.comparatorProperty().bind(tabla.comparatorProperty());
+        tabla.setItems(listaOrdenada);
         cargarTabla();
     }
-
 
     @FXML
     private void onAbrirPaleontologos() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/museopaleon/form-paleontologo.fxml"));
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("form-paleontologo.fxml"));
             Parent root = loader.load();
             Stage stage = new Stage();
             stage.setTitle("Museo Paleon — Registro de paleontólogos");
@@ -135,13 +161,14 @@ public class MainController {
             }
             cargarTabla();
         } catch (Exception e) {
-            mostrarError("Error al abrir registro de paleontólogos: " + e.getMessage());
+            Throwable causa = (e.getCause() != null) ? e.getCause() : e;
+            mostrarError("Error al abrir registro de paleontólogos: " + causa.getMessage());
         }
     }
 
     @FXML
     private void onRegistrar() {
-        if (!hayDao()) {
+        if (!hayRepository()) {
             return;
         }
         Fosil fosil;
@@ -154,22 +181,22 @@ public class MainController {
 
         try {
             if (enEdicion == null) {
-                if (dao.buscarPorId(fosil.getIdCatalogo()) != null) {
+                if (fosilRepository.buscar(fosil.getIdCatalogo()) != null) {
                     mostrarError("Ya existe un fósil con ese ID Catálogo!");
                     return;
                 }
-                if (dao.contarPorPaleontologo(fosil.getPaleontologo().getRut()) >= 5) {
+                if (fosilRepository.contarPorPaleontologo(fosil.getPaleontologo().getRut()) >= 5) {
                     mostrarError("El paleontólogo ya tiene el máximo de 5 fósiles asignados.");
                     return;
                 }
                 int limite = "Vertebrado".equals(fosil.getTipoFosil()) ? 15 : ("Invertebrado".equals(fosil.getTipoFosil()) ? 25 : 10);
-                if (dao.contarActivosPorTipo(fosil.getTipoFosil()) >= limite) {
+                if (fosilRepository.contarActivosPorTipo(fosil.getTipoFosil()) >= limite) {
                     mostrarError("Capacidad máxima alcanzada para el tipo " + fosil.getTipoFosil() + ".");
                     return;
                 }
 
                 fosil.setEstado("En limpieza");
-                dao.agregar(fosil);
+                fosilRepository.agregar(fosil);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(fosil) + " registrado correctamente.");
@@ -185,13 +212,13 @@ public class MainController {
                     return;
                 }
                 if (!enEdicion.getPaleontologo().getRut().equals(fosil.getPaleontologo().getRut())
-                        && dao.contarPorPaleontologo(fosil.getPaleontologo().getRut()) >= 5) {
+                        && fosilRepository.contarPorPaleontologo(fosil.getPaleontologo().getRut()) >= 5) {
                     mostrarError("El paleontólogo ya tiene el máximo de 5 fósiles asignados.");
                     return;
                 }
 
                 fosil.setIdCatalogo(enEdicion.getIdCatalogo());
-                dao.actualizar(fosil);
+                fosilRepository.actualizar(fosil);
                 cargarTabla();
                 limpiarFormulario();
                 mostrarExito(describir(fosil) + " actualizado correctamente.");
@@ -256,7 +283,7 @@ public class MainController {
 
     @FXML
     private void onEliminar() {
-        if (!hayDao()) {
+        if (!hayRepository()) {
             return;
         }
         Fosil seleccionada = tabla.getSelectionModel().getSelectedItem();
@@ -269,7 +296,7 @@ public class MainController {
             return;
         }
         try {
-            dao.eliminar(seleccionada.getIdCatalogo());
+            fosilRepository.eliminar(seleccionada.getIdCatalogo());
             if (enEdicion != null && enEdicion.getIdCatalogo().equals(seleccionada.getIdCatalogo())) {
                 limpiarFormulario();
             }
@@ -280,31 +307,26 @@ public class MainController {
         }
     }
 
-
     private void cargarTabla() {
-        if (!hayDao()) {
-            tabla.getItems().clear();
-            return;
-        }
         try {
-            tabla.setItems(FXCollections.observableArrayList(dao.obtenerTodos()));
+            listaFosiles.setAll(fosilRepository.obtenerTodos());
         } catch (PersistenciaException e) {
-            tabla.getItems().clear();
+            listaFosiles.clear();
             mostrarError("Error al leer la información: " + e.getMessage());
         }
     }
 
     private void cargarPaleontologos() {
         try {
-            cmbPaleontologo.setItems(FXCollections.observableArrayList(paleontologoDAO.obtenerTodos()));
+            cmbPaleontologo.setItems(FXCollections.observableArrayList(paleontologoRepository.obtenerTodos()));
         } catch (PersistenciaException e) {
             mostrarError("Error al cargar paleontólogos: " + e.getMessage());
         }
     }
 
-    private boolean hayDao() {
-        if (dao == null) {
-            mostrarError("Aún no hay una implementación de FosilDAO asignada en MainController.");
+    private boolean hayRepository() {
+        if (fosilRepository == null) {
+            mostrarError("Aún no hay una implementación de FosilRepository asignada en MainController.");
             return false;
         }
         return true;
