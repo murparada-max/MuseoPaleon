@@ -1,14 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox prefHeight="460.0" prefWidth="860.0" spacing="12" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.museopaleon.controller.FormController">
 
-</AnchorPane>
+    <padding>
+        <Insets bottom="14" left="18" right="18" top="16" />
+    </padding>
+
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Museo Paleon — Registro de paleontólogos" />
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- FORMULARIO IZQUIERDA -->
+        <VBox prefWidth="330" spacing="8">
+
+            <Label style="-fx-font-weight: bold;" text="Datos del paleontólogo" />
+
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label text="RUT" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtRut" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Nombre completo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtNombreCompleto" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Especialidad" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cmbEspecialidad" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Correo" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <Separator />
+
+            <HBox spacing="10">
+                <Button fx:id="btnRegistrar" onAction="#onRegistrar" prefWidth="130" style="-fx-background-color: #a8d0e6;" text="Registrar" />
+                <Button fx:id="btnCancelar" onAction="#onCancelar" prefWidth="130" text="Cancelar" />
+            </HBox>
+
+        </VBox>
+
+        <!-- TABLA DERECHA -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRut" prefWidth="105.0" text="RUT" />
+                    <TableColumn fx:id="colNombre" prefWidth="165.0" text="Nombre completo" />
+                    <TableColumn fx:id="colEspecialidad" prefWidth="115.0" text="Especialidad" />
+                    <TableColumn fx:id="colCorreo" prefWidth="155.0" text="Correo" />
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button fx:id="btnEditar" onAction="#onEditar" prefWidth="80" text="Editar" />
+                <Button fx:id="btnEliminar" onAction="#onEliminar" prefWidth="80" text="Eliminar" />
+            </HBox>
+
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" />
+
+</VBox>

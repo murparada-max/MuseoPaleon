@@ -1,4 +1,4 @@
-package com.example.museopaleon.model;
+package com.example.museopaleon;
 
 import javafx.application.Application;
 

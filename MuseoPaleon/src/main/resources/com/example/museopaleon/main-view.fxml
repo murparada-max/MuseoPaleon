@@ -1,14 +1,157 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox prefHeight="748.0" prefWidth="1108.0" spacing="12" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.museopaleon.controller.MainController">
 
-</AnchorPane>
+    <padding>
+        <Insets bottom="14" left="18" right="18" top="16" />
+    </padding>
+
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Museo Paleon — Registro de fósiles" />
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- FORMULARIO IZQUIERDA -->
+        <VBox prefWidth="360" spacing="8">
+
+            <Label style="-fx-font-weight: bold;" text="Datos generales" />
+
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label text="Tipo" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="ID Catálogo" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtIdCatalogo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Especie" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtEspecie" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label prefHeight="18.0" prefWidth="115.0" text="Antigüedad (MA)" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtAntiguedad" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label prefHeight="18.0" prefWidth="99.0" text="Peso (kg)" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <TextField fx:id="txtPeso" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Label text="Paleontólogo" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <HBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                    <ComboBox fx:id="cmbPaleontologo" maxWidth="Infinity" promptText="Seleccione" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnNuevoPaleontologo" minWidth="32" prefWidth="32" text="+" />
+                </HBox>
+
+                <Label text="Estado" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold;" text="Datos del vertebrado" />
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label text="Estructura ósea" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipoEstructura" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Completitud (%)" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtCompletitud" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold;" text="Datos del invertebrado" />
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label text="Fosilización" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipoFosilizacion" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Calidad detalle" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="cmbCalidadDetalle" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <Separator />
+
+            <Label style="-fx-font-weight: bold;" text="Datos del icnofósil" />
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label text="Tipo de rastro" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipoRastro" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Largo muestra" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtLargoMuestra" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <Separator />
+
+            <HBox spacing="10">
+                <Button fx:id="btnRegistrar" prefWidth="130" style="-fx-background-color: #a8d0e6;" text="Registrar" />
+                <Button fx:id="btnCancelar" prefWidth="130" text="Cancelar" />
+            </HBox>
+
+        </VBox>
+
+        <!-- TABLA DERECHA -->
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+            <TableView fx:id="tabla" prefHeight="610.0" prefWidth="636.0" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colidCatalogo" prefWidth="78.60003662109375" text="ID Catalogo" />
+                    <TableColumn fx:id="colTipo" prefWidth="73.79998779296875" text="Tipo" />
+                    <TableColumn fx:id="colEspecie" prefWidth="73.4000244140625" text="Especie" />
+                    <TableColumn fx:id="colAntiguedad" prefWidth="74.39996337890625" text="Antiguedad" />
+                    <TableColumn fx:id="colPeso" minWidth="9.199951171875" prefWidth="64.5999755859375" text="Peso" />
+                    <TableColumn fx:id="colDetalle" prefWidth="70.0" text="Detalle" />
+                    <TableColumn fx:id="colPaleontologo" prefWidth="92.39996337890625" text="Paleontologo" />
+                    <TableColumn fx:id="colEstado" prefWidth="79.60003662109375" text="Estado" />
+                    <TableColumn fx:id="colSeguro" prefWidth="88.2000732421875" text="Seguro" />
+                </columns></TableView>
+
+            <HBox spacing="10">
+                <Button fx:id="btnEditar" prefWidth="80" text="Editar" />
+                <Button fx:id="btnEliminar" prefWidth="80" text="Eliminar" />
+            </HBox>
+
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" />
+
+</VBox>
