@@ -15,7 +15,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FosilDAO {
+public class FosilDAO implements IFosilDAO {
 
     private final PaleontologoDAO paleontologoDAO = new PaleontologoDAO();
 

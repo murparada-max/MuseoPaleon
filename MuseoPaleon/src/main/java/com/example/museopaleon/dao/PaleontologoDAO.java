@@ -10,7 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PaleontologoDAO {
+public class PaleontologoDAO implements IPaleontologoDAO {
 
     public List<Paleontologo> obtenerTodos() throws PersistenciaException {
         List<Paleontologo> lista = new ArrayList<>();
